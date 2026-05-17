@@ -1,0 +1,32 @@
+Import random
+def h(board):
+    c = 0
+    n = len(board)
+    
+    for i in range(n):
+        for j in range(i+1,n):
+            if board[i] == board[j] or abs(board[i]-board[j]) == abs(i-j):
+                c += 1
+    return c
+
+def hill(n):
+    board = [random.randint(0,n-1) for _ in range(n)]
+    while h(board) !=0:
+        new = board[:]
+        for i in range(n):
+            for j in range(n):
+                temp = board[:]
+                temp[i] = j
+                if h(temp) < h(board):
+                    new = temp
+        if h(new) >= h(board):
+            break
+                
+        board = new
+            
+    return board          
+
+sol = hill(8)
+
+print(sol)
+print("heuristic: ",h(sol)) 

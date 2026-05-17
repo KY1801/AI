@@ -1,0 +1,29 @@
+def text_tokenization(text): 
+return word_tokenize(text) 
+def count_word_frequency(tokens): 
+return FreqDist(tokens) 
+def remove_stop_words(tokens): 
+stop_words = set(stopwords.words('english')) 
+return [word for word in tokens if word.lower() not in stop_words] 
+def pos_tagging(tokens): 
+return pos_tags(tokens) 
+text = input("enter the sentence: ") 
+operation = input("select operation(a.tokenization, b.word frequency, c.remove stop words, d.pos 
+tag): ").lower() 
+if operation == 'a': 
+tokens = text_tokenization(text) 
+print("tokens: ", tokens) 
+elif operation == 'b': 
+tokens = text_tokenization(text) 
+word_frequency = count_word_frequency(tokens) 
+print("word frequency: ", dict(word_frequency)) 
+elif operation == 'c': 
+tokens = text_tokenization(text) 
+token_without_stopwords = remove_stop_words(tokens) 
+print("token without stopwords: ", token_without_stop_words) 
+elif operation == 'd': 
+tokens = text_tokenization(text) 
+pos_tags = pos_tagging(tokens) 
+print("pos tags: ", pos_tags) 
+else: 
+print("invalid operation, please select a,b,c,d")  
